@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://cujdjo224mrdx"]
+
+[ext_resource type="Script" uid="uid://bgv8sh8wkkkun" path="res://scripts/camera_button.gd" id="1_7j1ck"]
+[ext_resource type="Texture2D" uid="uid://dl0mjbjm6ndsd" path="res://assets/white.jpg" id="2_7xtim"]
+
+[node name="CameraButton" type="Button"]
+custom_minimum_size = Vector2(128, 72)
+anchors_preset = -1
+anchor_right = 0.11100001
+anchor_bottom = 0.11100001
+offset_right = -127.87201
+offset_bottom = -71.92801
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"FlatButton"
+script = ExtResource("1_7j1ck")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(0.20871013, 0.20871016, 0.20871007, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_7xtim")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "CAM
+IDK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

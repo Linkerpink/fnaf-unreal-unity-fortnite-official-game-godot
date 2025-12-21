@@ -1,15 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://bc56ln46daq7d"]
+[gd_scene load_steps=7 format=3 uid="uid://bc56ln46daq7d"]
 
 [ext_resource type="PackedScene" uid="uid://bs0eds5qbdaf1" path="res://assets/fnaf_1_map/scene.gltf" id="1_htol6"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_f0r8y"]
+[ext_resource type="PackedScene" uid="uid://cwx75u1sdrf8y" path="res://scenes/camera_system.tscn" id="3_qhmgb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f0r8y"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qhmgb"]
+sky_material = SubResource("ProceduralSkyMaterial_f0r8y")
+
+[sub_resource type="Environment" id="Environment_5ka3i"]
+background_mode = 2
+sky = SubResource("Sky_qhmgb")
+tonemap_mode = 2
+glow_enabled = true
 
 [node name="idk" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5ka3i")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
 [node name="Sketchfab_Scene" parent="." instance=ExtResource("1_htol6")]
+visible = false
 
 [node name="Player" parent="." instance=ExtResource("2_f0r8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00019001961, -0.5, 2.4870508)
+
+[node name="Camera System" parent="." instance=ExtResource("3_qhmgb")]

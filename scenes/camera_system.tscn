@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwx75u1sdrf8y"]
+
+[ext_resource type="Texture2D" uid="uid://dl0mjbjm6ndsd" path="res://assets/white.jpg" id="1_38il2"]
+[ext_resource type="Script" uid="uid://b8pa6cvixyjqu" path="res://scripts/camera_system.gd" id="1_xpg4h"]
+[ext_resource type="PackedScene" uid="uid://cujdjo224mrdx" path="res://scenes/camera_button.tscn" id="3_pu1xt"]
+
+[node name="Camera System" type="Control" groups=["camera_system"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xpg4h")
+
+[node name="Camera Button" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -189.03159
+offset_top = -101.0
+offset_right = 189.03162
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="Camera Button"]
+self_modulate = Color(0.31764707, 0.31764707, 0.31764707, 0.5372549)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_38il2")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 376.0316
+offset_top = 75.0
+offset_right = 376.0316
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 3.1415927
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "^"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cameras Map" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.63100004
+anchor_top = 0.347
+anchor_right = 1.0
+anchor_bottom = 0.711
+offset_left = 0.08795166
+offset_top = 0.14399719
+offset_bottom = 0.27197266
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="CameraButton" parent="Cameras Map" instance=ExtResource("3_pu1xt")]
+layout_mode = 1
+anchor_right = 0.30100003
+anchor_bottom = 0.305
+offset_right = 0.07498932
+offset_bottom = 0.019996643
+focus_mode = 1
+cam_name = "CAM 1A"
+
+[node name="CameraButton2" parent="Cameras Map" instance=ExtResource("3_pu1xt")]
+layout_mode = 1
+anchor_right = 0.30100003
+anchor_bottom = 0.305
+offset_left = 190.0
+offset_top = 36.0
+offset_right = 190.07498
+offset_bottom = 36.019997
+focus_mode = 1
+cam = 1
+cam_name = "CAM 1B"
+
+[connection signal="mouse_entered" from="Camera Button" to="." method="_on_camera_button_mouse_entered"]
